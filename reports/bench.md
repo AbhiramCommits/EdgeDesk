@@ -6,16 +6,16 @@ Local Wrangler `unstable_dev` (Miniflare) on Node v26.13.0. N=500 requests per e
 
 | Endpoint | Method | N | p50 (ms) | p95 (ms) | p99 (ms) | max (ms) | req/s |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| /api/health | GET | 500 | 12.45 | 32.44 | 114.81 | 124.96 | 611.31 |
-| /api/requests | POST | 500 | 383.27 | 1169.4 | 4110.17 | 4116.42 | 17.21 |
-| /api/requests | GET | 500 | 52.24 | 101.75 | 197.17 | 198.43 | 168.63 |
-| /api/requests/:id | GET | 500 | 57.54 | 113.13 | 182.51 | 263.71 | 153.16 |
+| /api/health | GET | 500 | 3.44 | 6.17 | 7.53 | 7.66 | 2742.58 |
+| /api/requests | POST | 500 | 108.86 | 214.04 | 274.24 | 314.72 | 78.66 |
+| /api/requests | GET | 500 | 19.9 | 30.98 | 48.41 | 61.11 | 474.29 |
+| /api/requests/:id | GET | 500 | 15.88 | 24.4 | 26.62 | 30.72 | 607.37 |
 
 ## Agent runs (from `agent_runs`)
 
 | Runs | Finished with duration | p50 (ms) | p95 (ms) | p99 (ms) | max (ms) | mean (ms) |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 500 | 500 | 206 | 459 | 507 | 519 | 223.16 |
+| 500 | 500 | 85 | 106 | 115 | 115 | 81.3 |
 
 Run status counts: finished=500. Pending after wait: 0.
 
@@ -23,7 +23,7 @@ Run status counts: finished=500. Pending after wait: 0.
 
 | Raw | Gzipped |
 | ---: | ---: |
-| 291.06 KiB | 59.31 KiB |
+| 294.3 KiB | 60.49 KiB |
 
 ## Notes
 

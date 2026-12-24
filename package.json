@@ -19,7 +19,9 @@
     "lint": "eslint .",
     "build": "pnpm --filter web build",
     "eval": "pnpm --filter api eval",
-    "bench": "pnpm --filter api bench"
+    "bench": "pnpm --filter api bench",
+    "bench:remote": "pnpm --filter api bench:remote",
+    "compare": "pnpm --filter api compare"
   },
   "devDependencies": {
     "@eslint/js": "^9.16.0",

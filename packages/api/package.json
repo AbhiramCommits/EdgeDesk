@@ -11,7 +11,8 @@
     "seed": "tsx scripts/seed.ts",
     "eval": "tsx eval/run-eval.ts",
     "bench": "mkdir -p ../web/dist && tsx bench/bench.ts",
-    "compare": "tsx eval/compare.ts"
+    "compare": "tsx eval/compare.ts",
+    "bench:remote": "tsx bench/remote.ts"
   },
   "dependencies": {
     "hono": "^4.6.14",
