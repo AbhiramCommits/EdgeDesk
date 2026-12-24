@@ -32,8 +32,8 @@ tag = "v1"
 # The free plan only allows Durable Objects with SQLite storage.
 new_sqlite_classes = ["AgentRunDO"]
 
-# "rules" (default) or "llm". "llm" needs a Workers AI binding named AI, which the
-# deploy workflow adds; without one, or on any bad answer, the rules decide.
+# "rules" locally, because Workers AI only runs on Cloudflare. A deploy switches to "llm" and adds
+# the AI binding (scripts/remote-config.py). Without an answer from the model the rules decide.
 [vars]
 TRIAGE_MODE = "rules"
 AI_MODEL = "@cf/meta/llama-3.1-8b-instruct"

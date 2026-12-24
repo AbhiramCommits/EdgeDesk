@@ -1,5 +1,5 @@
 {
-  "model": null,
+  "model": "llama-3.1-8b-instruct",
   "regression": {
     "rules": {
       "category": {
@@ -22,7 +22,7 @@
       },
       "p0Found": "15/16",
       "fallbacks": 0,
-      "msP50": 0,
+      "msP50": 0.1,
       "msP95": 0.1,
       "wrong": [
         {
@@ -38,7 +38,132 @@
           "got": "access"
         }
       ]
-    }
+    },
+    "model": {
+      "category": {
+        "hits": 144,
+        "n": 160,
+        "share": 0.9,
+        "ci95": [
+          0.8437,
+          0.9375
+        ]
+      },
+      "priority": {
+        "hits": 102,
+        "n": 160,
+        "share": 0.6375,
+        "ci95": [
+          0.5606,
+          0.708
+        ]
+      },
+      "p0Found": "7/16",
+      "fallbacks": 0,
+      "msP50": 624.1,
+      "msP95": 737.3,
+      "wrong": [
+        {
+          "id": "ev_027",
+          "title": "Second desk lamp",
+          "label": "equipment",
+          "got": "other"
+        },
+        {
+          "id": "ev_042",
+          "title": "Swag size exchange",
+          "label": "onboarding",
+          "got": "other"
+        },
+        {
+          "id": "ev_049",
+          "title": "Buddy program feedback",
+          "label": "onboarding",
+          "got": "other"
+        },
+        {
+          "id": "ev_071",
+          "title": "Accommodation request process",
+          "label": "policy",
+          "got": "other"
+        },
+        {
+          "id": "ev_073",
+          "title": "Learning stipend question",
+          "label": "policy",
+          "got": "other"
+        },
+        {
+          "id": "ev_094",
+          "title": "Provision an account for our contractor",
+          "label": "access",
+          "got": "onboarding"
+        },
+        {
+          "id": "ev_097",
+          "title": "Badge reader question",
+          "label": "access",
+          "got": "other"
+        },
+        {
+          "id": "ev_108",
+          "title": "Access review question",
+          "label": "access",
+          "got": "policy"
+        },
+        {
+          "id": "ev_124",
+          "title": "Payroll calendar question",
+          "label": "payroll",
+          "got": "policy"
+        },
+        {
+          "id": "ev_127",
+          "title": "Home internet stipend",
+          "label": "payroll",
+          "got": "policy"
+        },
+        {
+          "id": "ev_129",
+          "title": "Equity statement",
+          "label": "payroll",
+          "got": "policy"
+        },
+        {
+          "id": "ev_130",
+          "title": "Benefits enrollment question",
+          "label": "payroll",
+          "got": "policy"
+        },
+        {
+          "id": "ev_132",
+          "title": "Bonus plan document",
+          "label": "payroll",
+          "got": "policy"
+        },
+        {
+          "id": "ev_135",
+          "title": "401k match",
+          "label": "payroll",
+          "got": "policy"
+        },
+        {
+          "id": "ev_142",
+          "title": "Desk move coordination",
+          "label": "other",
+          "got": "equipment"
+        },
+        {
+          "id": "ev_144",
+          "title": "Lost badge replacement",
+          "label": "access",
+          "got": "other"
+        }
+      ]
+    },
+    "onlyRules": 15,
+    "onlyModel": 1,
+    "mcnemarP": 0.0005
   },
   "held-out": {
     "rules": {
@@ -63,7 +188,7 @@
       "p0Found": "1/7",
       "fallbacks": 0,
       "msP50": 0.1,
-      "msP95": 0.1,
+      "msP95": 0.4,
       "wrong": [
         {
           "id": "ho_001",
@@ -414,7 +539,108 @@
           "got": "other"
         }
       ]
-    }
+    },
+    "model": {
+      "category": {
+        "hits": 60,
+        "n": 72,
+        "share": 0.8333,
+        "ci95": [
+          0.7309,
+          0.902
+        ]
+      },
+      "priority": {
+        "hits": 47,
+        "n": 72,
+        "share": 0.6528,
+        "ci95": [
+          0.5376,
+          0.7525
+        ]
+      },
+      "p0Found": "7/7",
+      "fallbacks": 0,
+      "msP50": 618.7,
+      "msP95": 672.2,
+      "wrong": [
+        {
+          "id": "ho_006",
+          "title": "left my bag in a taxi",
+          "label": "equipment",
+          "got": "access"
+        },
+        {
+          "id": "ho_007",
+          "title": "back pain",
+          "label": "equipment",
+          "got": "other"
+        },
+        {
+          "id": "ho_016",
+          "title": "idea for the welcome session",
+          "label": "onboarding",
+          "got": "other"
+        },
+        {
+          "id": "ho_022",
+          "title": "t shirt size",
+          "label": "onboarding",
+          "got": "other"
+        },
+        {
+          "id": "ho_028",
+          "title": "dogs",
+          "label": "policy",
+          "got": "other"
+        },
+        {
+          "id": "ho_031",
+          "title": "gift from a supplier",
+          "label": "policy",
+          "got": "other"
+        },
+        {
+          "id": "ho_046",
+          "title": "name change",
+          "label": "access",
+          "got": "onboarding"
+        },
+        {
+          "id": "ho_048",
+          "title": "survey tool",
+          "label": "access",
+          "got": "onboarding"
+        },
+        {
+          "id": "ho_053",
+          "title": "letter for my landlord",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "ho_054",
+          "title": "moved to another state",
+          "label": "payroll",
+          "got": "policy"
+        },
+        {
+          "id": "ho_057",
+          "title": "health plan for my partner",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "ho_060",
+          "title": "referral",
+          "label": "payroll",
+          "got": "other"
+        }
+      ]
+    },
+    "onlyRules": 0,
+    "onlyModel": 46,
+    "mcnemarP": 0
   },
   "CLINC150": {
     "rules": {
@@ -430,8 +656,8 @@
       "priority": null,
       "p0Found": null,
       "fallbacks": 0,
-      "msP50": 0,
-      "msP95": 0,
+      "msP50": 0.1,
+      "msP95": 0.2,
       "wrong": [
         {
           "id": "cl_032",
@@ -1184,6 +1410,272 @@
           "got": "other"
         }
       ]
-    }
+    },
+    "model": {
+      "category": {
+        "hits": 260,
+        "n": 300,
+        "share": 0.8667,
+        "ci95": [
+          0.8235,
+          0.9005
+        ]
+      },
+      "priority": null,
+      "p0Found": null,
+      "fallbacks": 0,
+      "msP50": 624.2,
+      "msP95": 711.7,
+      "wrong": [
+        {
+          "id": "cl_017",
+          "title": "",
+          "label": "policy",
+          "got": "other"
+        },
+        {
+          "id": "cl_024",
+          "title": "",
+          "label": "policy",
+          "got": "payroll"
+        },
+        {
+          "id": "cl_061",
+          "title": "",
+          "label": "payroll",
+          "got": "policy"
+        },
+        {
+          "id": "cl_062",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_063",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_075",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_080",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_121",
+          "title": "",
+          "label": "payroll",
+          "got": "policy"
+        },
+        {
+          "id": "cl_122",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_123",
+          "title": "",
+          "label": "payroll",
+          "got": "policy"
+        },
+        {
+          "id": "cl_124",
+          "title": "",
+          "label": "payroll",
+          "got": "policy"
+        },
+        {
+          "id": "cl_125",
+          "title": "",
+          "label": "payroll",
+          "got": "policy"
+        },
+        {
+          "id": "cl_126",
+          "title": "",
+          "label": "payroll",
+          "got": "policy"
+        },
+        {
+          "id": "cl_127",
+          "title": "",
+          "label": "payroll",
+          "got": "policy"
+        },
+        {
+          "id": "cl_128",
+          "title": "",
+          "label": "payroll",
+          "got": "policy"
+        },
+        {
+          "id": "cl_129",
+          "title": "",
+          "label": "payroll",
+          "got": "policy"
+        },
+        {
+          "id": "cl_130",
+          "title": "",
+          "label": "payroll",
+          "got": "policy"
+        },
+        {
+          "id": "cl_131",
+          "title": "",
+          "label": "payroll",
+          "got": "policy"
+        },
+        {
+          "id": "cl_132",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_133",
+          "title": "",
+          "label": "payroll",
+          "got": "policy"
+        },
+        {
+          "id": "cl_134",
+          "title": "",
+          "label": "payroll",
+          "got": "policy"
+        },
+        {
+          "id": "cl_135",
+          "title": "",
+          "label": "payroll",
+          "got": "policy"
+        },
+        {
+          "id": "cl_136",
+          "title": "",
+          "label": "payroll",
+          "got": "policy"
+        },
+        {
+          "id": "cl_137",
+          "title": "",
+          "label": "payroll",
+          "got": "policy"
+        },
+        {
+          "id": "cl_138",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_139",
+          "title": "",
+          "label": "payroll",
+          "got": "policy"
+        },
+        {
+          "id": "cl_140",
+          "title": "",
+          "label": "payroll",
+          "got": "policy"
+        },
+        {
+          "id": "cl_141",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_142",
+          "title": "",
+          "label": "payroll",
+          "got": "policy"
+        },
+        {
+          "id": "cl_143",
+          "title": "",
+          "label": "payroll",
+          "got": "policy"
+        },
+        {
+          "id": "cl_146",
+          "title": "",
+          "label": "payroll",
+          "got": "policy"
+        },
+        {
+          "id": "cl_147",
+          "title": "",
+          "label": "payroll",
+          "got": "policy"
+        },
+        {
+          "id": "cl_148",
+          "title": "",
+          "label": "payroll",
+          "got": "policy"
+        },
+        {
+          "id": "cl_149",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_150",
+          "title": "",
+          "label": "payroll",
+          "got": "policy"
+        },
+        {
+          "id": "cl_156",
+          "title": "",
+          "label": "policy",
+          "got": "other"
+        },
+        {
+          "id": "cl_190",
+          "title": "",
+          "label": "payroll",
+          "got": "policy"
+        },
+        {
+          "id": "cl_239",
+          "title": "",
+          "label": "policy",
+          "got": "payroll"
+        },
+        {
+          "id": "cl_274",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_290",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        }
+      ]
+    },
+    "onlyRules": 9,
+    "onlyModel": 94,
+    "mcnemarP": 0
+  },
+  "usage": {
+    "requests": 532,
+    "promptTokens": 149804,
+    "completionTokens": 7654
   }
 }
