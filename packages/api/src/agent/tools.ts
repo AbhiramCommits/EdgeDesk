@@ -10,6 +10,7 @@ import { z } from "zod";
 import { assignRequest, listUsersByRole } from "../db/repo";
 import type { Env } from "../env";
 import { addHoursIso } from "../lib/time";
+import { decide } from "./llm";
 import { triage } from "./triage";
 
 /* ------------------------------------------------------------------ */
@@ -143,12 +144,14 @@ export async function searchPolicyKb(
 const classifyRequest = defineTool({
   name: "classify_request",
   description:
-    "Classify a People-Ops request into a category with a confidence score using the deterministic triage rules.",
+    "Classify a People-Ops request into a category and priority, with the rules or, when enabled, a language model.",
   inputSchema: z.object({ text: z.string().min(3).max(8000) }),
   outputSchema: z.object({
     category: requestCategorySchema,
     priority: requestPrioritySchema,
     confidence: z.number().min(0).max(1),
+    source: z.enum(["rules", "llm"]),
+    fallbackReason: z.string().optional(),
     signals: z.object({
       categoryScores: z.record(requestCategorySchema, z.number()),
       priorityScores: z.record(requestPrioritySchema, z.number()),
@@ -157,12 +160,11 @@ const classifyRequest = defineTool({
       topTerms: z.array(z.string()),
     }),
   }),
-  handler: async (input) => {
+  handler: async (input, ctx) => {
     const result = triage(input.text);
+    const decision = await decide(input.text, ctx.env);
     return {
-      category: result.category,
-      priority: result.priority,
-      confidence: result.confidence,
+      ...decision,
       signals: {
         categoryScores: result.signals.categoryScores,
         priorityScores: result.signals.priorityScores,
@@ -185,6 +187,8 @@ const estimatePriority = defineTool({
   inputSchema: z.object({
     text: z.string().min(3).max(8000),
     category: requestCategorySchema.optional(),
+    /** Priority already chosen by the model. The rules decide when it is missing. */
+    priority: requestPrioritySchema.optional(),
   }),
   outputSchema: z.object({
     priority: requestPrioritySchema,
@@ -194,12 +198,13 @@ const estimatePriority = defineTool({
   }),
   handler: async (input, ctx) => {
     const result = triage(input.text);
-    const slaHours = SLA_HOURS[result.priority];
+    const priority = input.priority ?? result.priority;
+    const slaHours = SLA_HOURS[priority];
     return {
-      priority: result.priority,
+      priority,
       dueAt: addHoursIso(ctx.nowIso, slaHours),
       slaHours,
-      rationale: result.signals.priorityMatches.slice(0, 5).map((m) => m.term),
+      rationale: input.priority ? ["language model"] : result.signals.priorityMatches.slice(0, 5).map((m) => m.term),
     };
   },
 });

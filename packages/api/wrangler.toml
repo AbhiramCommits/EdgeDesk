@@ -1,10 +1,16 @@
 name = "edgedesk-api"
 main = "src/index.ts"
-compatibility_date = "2026-11-14"
+compatibility_date = "2025-12-01"
 compatibility_flags = ["nodejs_compat"]
 
-# Local-only D1. `database_id = "local"` is intentional: EdgeDesk never talks to
-# a Cloudflare account. For a remote deploy, replace this with the real UUID.
+# This Worker also serves the built React app, so the page, the API and the
+# session cookie share one origin. Requests to /api/* always reach the code.
+[assets]
+directory = "../web/dist"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
+
+# Local ids. scripts/remote-config.py swaps in the real ones for a deploy.
 [[d1_databases]]
 binding = "DB"
 database_name = "edgedesk"
@@ -23,9 +29,13 @@ class_name = "AgentRunDO"
 
 [[migrations]]
 tag = "v1"
-new_classes = ["AgentRunDO"]
+# The free plan only allows Durable Objects with SQLite storage.
+new_sqlite_classes = ["AgentRunDO"]
 
+# "rules" locally, because Workers AI only runs on Cloudflare. A deploy switches to "llm" and adds
+# the AI binding (scripts/remote-config.py). Without an answer from the model the rules decide.
 [vars]
 TRIAGE_MODE = "rules"
+AI_MODEL = "@cf/meta/llama-3.1-8b-instruct"
 AGENT_TRIGGER = "waitUntil"
 APP_VERSION = "0.1.0"

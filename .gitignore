@@ -13,3 +13,4 @@ coverage/
 *.log
 .DS_Store
 .vite/
+packages/api/wrangler.remote.toml

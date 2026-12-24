@@ -1,74 +1,23 @@
-# Triage dataset construction
+# Triage test sets
 
-`dataset.json` contains **160** hand-authored, synthetic People-Ops requests. Each row is:
+| File | Requests | Written by | What it tells you |
+| --- | ---: | --- | --- |
+| `dataset.json` | 160 | The author of the rules, with the rules at hand | Whether a change broke the rules. Not how good they are |
+| `heldout.json` | 72, 12 per category | A language model that had seen the rules, later and in everyday words | A hard case: most requests avoid the obvious keyword |
+| `clinc150.json` | 300 | Crowd workers, from the test split of [CLINC150](https://github.com/clinc/oos-eval) | How real people phrase questions about pay and time off |
 
-```json
-{
-  "id": "ev_001",
-  "title": "Laptop stolen from hotel",
-  "body": "My work laptop was stolen while I was travelling...",
-  "label_category": "equipment",
-  "label_priority": "p0"
-}
-```
+`heldout.json` was committed before anything was scored on it, and neither the rules nor the model's prompt were changed
+afterwards. The same language model wrote its labels, and no person has checked them.
 
-## Composition
+`clinc150.json` covers two of the six categories and has no priorities. `payday`, `direct_deposit`, `w2`, `rollover_401k`,
+`income` and `insurance` count as payroll. `pto_balance`, `pto_request`, `pto_used` and `pto_request_status` count as policy.
+The data is by Larson et al., *An Evaluation Dataset for Intent Classification and Out-of-Scope Prediction* (EMNLP 2019),
+licensed [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). I selected 10 of its 150 intents and added the category.
 
-| Category | Rows |
-| --- | ---: |
-| equipment | 32 |
-| onboarding | 23 |
-| policy | 30 |
-| access | 31 |
-| payroll | 24 |
-| other | 20 |
-| **Total** | **160** |
+## Label rules
 
-| Priority | Rows |
-| --- | ---: |
-| p0 | 16 |
-| p1 | 38 |
-| p2 | 74 |
-| p3 | 32 |
+Category labels follow the team that must act, not the noun in the request: *processing* a reimbursement is payroll, the
+reimbursement *policy* is policy, a new hire's equipment is onboarding, a login or permission failure is access, and
+anything without a clear owner is `other`. Priority follows urgency and business impact, not tone.
 
-The distribution is deliberately non-uniform. P2 — the normal queue — is the largest class, P0 is
-rare, and `other` is large enough (20 rows, above the 15-row minimum) to measure the ambiguous
-fallback rather than hiding it.
-
-## How the rows were written
-
-1. **Six category briefs.** For each category I wrote realistic intake text covering the common
-   sub-types: hardware and peripherals for equipment; pre-start, day-one, buddy, and paperwork for
-   onboarding; leave, travel, remote work, conduct, and accommodation for policy; SSO, VPN, repo,
-   deploy, mailbox, and admin rights for access; salary, payslips, tax, benefits, expenses, and
-   bonuses for payroll.
-2. **Priority cues were varied, not formulaic.** P0 rows describe stolen devices, locked-out users
-   with a demo in an hour, blocked releases, and missed payroll. P1 rows use customer impact,
-   this-week deadlines, and inability to work. P2 rows are ordinary requests. P3 rows explicitly say
-   "no urgency", "whenever", "no rush", or ask a planning question.
-3. **Adversarial and ambiguous rows.** `other` intentionally includes requests that mention
-   equipment or access vocabulary but do not belong to those queues: desk moves, guest visits,
-   lost badges, swag exchanges, plant watering, parking, and "not sure who owns this". Examples also
-   include cross-category phrasing such as "travel reimbursement" (payroll processing) versus
-   "expense policy" (policy question), and "new hire needs laptop and accounts" (onboarding, not
-   equipment/access).
-4. **Label rules.** Category labels follow the owning queue, not the noun in the request:
-   reimbursement *processing* is payroll, reimbursement *policy* is policy; a new hire's equipment
-   provisioning is onboarding; a login or permission failure is access; anything with no clear
-   owner or a facilities/office request is `other`. Priority labels follow urgency and business
-   impact, not sentiment.
-
-## Honest limitations
-
-- The rows are **self-authored** and were written after the rule table existed. Vocabulary overlaps
-  with the deterministic rules by construction, so this is a regression and reproducibility suite,
-  not an unbiased estimate of triage quality on unseen employee language. A production evaluation
-  would need independently labeled real tickets and an inter-annotator agreement check.
-- There is no LLM baseline in this dataset. The `TRIAGE_MODE=llm` path is optional and is not
-  measured here.
-- Two rows (`ev_157` guest visit, `ev_142` desk move) are genuinely ambiguous and remain
-  misclassified. They are reported rather than removed.
-- Class balance is controlled for measurement. Real intake volume will be more skewed.
-
-The current measured results live in `reports/eval.md` and `reports/eval.json`, regenerated with
-`pnpm eval`.
+`pnpm eval` scores the rules on `dataset.json`. `pnpm compare` scores the rules, and a model if one is configured, on all three.

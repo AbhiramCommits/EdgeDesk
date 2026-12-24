@@ -34,7 +34,7 @@ feat(api): add request resolution endpoint
 fix(web): keep assignee selection through agent refresh
 test(e2e): cover the 403 path for employees
 docs: reconcile benchmark numbers
-chore: bump wrangler to 3.114.17
+chore: bump wrangler to 4.54.0
 ```
 
 - One logical change per commit; do not combine independent tickets.
@@ -72,17 +72,18 @@ pnpm build
   Never interpolate user input into SQL.
 - Every mutation writes one `audit_events` row. Agent-generated changes use the `agent:triage`
   actor; user changes use `user:<email>`.
-- The default triage path must stay deterministic. Any new rule belongs in the exported
+- The rules (`TRIAGE_MODE=rules`) must stay deterministic. In `llm` mode every model answer is checked against the
+  schema, and the rules decide when it is bad. Any new rule belongs in the exported
   `TRIAGE_RULES` table so the eval harness can reason about it.
 - UI components use the tokens in `styles/tokens.css`. Status, priority, category, and role labels
   render through `BADGE_VARIANTS` and the shared `Badge` component.
 - Background work uses `waitUntil`; tests set `AGENT_TRIGGER=manual` and call `runAgent()` directly
-  to stay inside Vitest's isolated storage frame.
+  so no run outlives its test.
 
 ## Security and deployment
 
 Local development and CI never contact Cloudflare. The deploy workflow requires repository secrets
 and is skipped when `CLOUDFLARE_API_TOKEN` is absent. See `.github/workflows/deploy.yml` for the
-secret list and the remote config generation step.
+secret list. `packages/api/scripts/remote-config.py` writes the deployed config.
 
 Report security issues privately to the maintainers instead of opening a public issue.

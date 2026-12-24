@@ -9,10 +9,10 @@ export default defineWorkersConfig({
     maxWorkers: 1,
     poolOptions: {
       workers: {
+        singleWorker: true,
         isolatedStorage: false,
         wrangler: { configPath: "./wrangler.toml" },
         miniflare: {
-          compatibilityDate: "2024-12-18",
           bindings: {
             // Unit tests drive runAgent() explicitly instead of leaving a
             // waitUntil() task running past the test's isolated storage frame.
