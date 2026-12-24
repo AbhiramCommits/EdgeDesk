@@ -3,11 +3,11 @@
 | File | Requests | Written by | What it tells you |
 | --- | ---: | --- | --- |
 | `dataset.json` | 160 | The author of the rules, with the rules at hand | Whether a change broke the rules. Not how good they are |
-| `heldout.json` | 72, 12 per category | Written later in everyday words, by someone who had read the rules | A hard case: most requests avoid the obvious keyword |
+| `heldout.json` | 72, 12 per category | A language model that had seen the rules, later and in everyday words | A hard case: most requests avoid the obvious keyword |
 | `clinc150.json` | 300 | Crowd workers, from the test split of [CLINC150](https://github.com/clinc/oos-eval) | How real people phrase questions about pay and time off |
 
 `heldout.json` was committed before anything was scored on it, and neither the rules nor the model's prompt were changed
-afterwards. Its labels are one person's reading.
+afterwards. The same language model wrote its labels, and no person has checked them.
 
 `clinc150.json` covers two of the six categories and has no priorities. `payday`, `direct_deposit`, `w2`, `rollover_401k`,
 `income` and `insurance` count as payroll. `pto_balance`, `pto_request`, `pto_used` and `pto_request_status` count as policy.

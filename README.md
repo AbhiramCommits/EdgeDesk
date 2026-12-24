@@ -12,7 +12,8 @@ Two ways to sort a request: keyword rules, and Llama 3.1 8B with a JSON answer t
 late, the rules decide. Three test sets ([how they were made](packages/api/eval/DATASET.md)):
 
 - **Regression** (160): written together with the rules. It shows whether a change broke them, not how good they are.
-- **Held-out** (72): written later in everyday words, by someone who had read the rules.
+- **Held-out** (72): written and labelled later by a language model that had seen the rules. Most requests avoid the
+  obvious keywords, which is hard on the rules.
 - **CLINC150** (300): real questions from crowd workers about pay and time off. No priorities.
 
 | Correct | Rules | Llama 3.1 8B |
@@ -94,12 +95,13 @@ secrets the deploy is skipped.
 
 - Signing in only takes an email address. Put real sign-in in front before you deploy it anywhere public.
 - The deploy has only been checked with a dry run.
-- All held-out labels are one person's reading, and CLINC150 covers two of the six categories.
+- No person has checked the held-out labels, and a language model may agree more easily with labels written by another
+  one. CLINC150 has labels from people, but covers only two of the six categories.
 - Policy search matches words, not meaning.
 
 ## What I learned
 
 - A test set written next to the rules says almost nothing. The rules scored 98.8% on their own set and 19.4% on requests in
-  everyday words. On my own set alone, I would have picked the worse system.
+  everyday words. Judged by that set alone, I would have picked the worse system.
 - A model needs a way to fail. Its answer is checked against a schema, and the rules take over when it is invalid.
 - Local speed is not edge speed. The numbers above come from one computer, so I don't call them edge latency.
