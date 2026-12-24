@@ -1,0 +1,506 @@
+[
+  {
+    "id": "ho_001",
+    "title": "screen flickering",
+    "body": "Hi, the external display at my place started flickering yesterday and now it goes black every few minutes. I can get by on the built in one but it's slowing me down a lot and I have reviews all week.",
+    "label_category": "equipment",
+    "label_priority": "p1"
+  },
+  {
+    "id": "ho_002",
+    "title": "something to type on",
+    "body": "Spilled coffee, half the keys stick now. Could I get a new one? The spare from the cupboard is fine for the moment.",
+    "label_category": "equipment",
+    "label_priority": "p2"
+  },
+  {
+    "id": "ho_003",
+    "title": "machine is dead",
+    "body": "It won't turn on at all since this morning, tried two sockets. I have nothing else to work on so I'm just sitting here.",
+    "label_category": "equipment",
+    "label_priority": "p0"
+  },
+  {
+    "id": "ho_004",
+    "title": "arm rests",
+    "body": "The arm rests on my seat are a bit wobbly. Not a big deal, just mentioning it in case you're ordering parts anyway.",
+    "label_category": "equipment",
+    "label_priority": "p3"
+  },
+  {
+    "id": "ho_005",
+    "title": "adapter for the projector",
+    "body": "My new computer only has the small ports and the meeting rooms use HDMI. Can someone send me an adapter?",
+    "label_category": "equipment",
+    "label_priority": "p2"
+  },
+  {
+    "id": "ho_006",
+    "title": "left my bag in a taxi",
+    "body": "My work computer was in the bag and I can't reach the driver. It was logged in to everything. What do I do??",
+    "label_category": "equipment",
+    "label_priority": "p0"
+  },
+  {
+    "id": "ho_007",
+    "title": "back pain",
+    "body": "My physio says I should be able to stand while working. What are the options for getting something height adjustable at home?",
+    "label_category": "equipment",
+    "label_priority": "p2"
+  },
+  {
+    "id": "ho_008",
+    "title": "fan noise",
+    "body": "Computer sounds like a plane taking off and shuts itself down about once an hour. Lost work twice today, I need it swapped in the next couple of days.",
+    "label_category": "equipment",
+    "label_priority": "p1"
+  },
+  {
+    "id": "ho_009",
+    "title": "bigger screen maybe",
+    "body": "When there's budget next year I'd love a larger screen. Happy with what I have until then.",
+    "label_category": "equipment",
+    "label_priority": "p3"
+  },
+  {
+    "id": "ho_010",
+    "title": "sound in calls",
+    "body": "People keep telling me I sound like I'm underwater. The thing I plug in is 4 years old, can I order a new one?",
+    "label_category": "equipment",
+    "label_priority": "p2"
+  },
+  {
+    "id": "ho_011",
+    "title": "return of old kit",
+    "body": "I got my replacement last week and still have the previous one here. Where do I send it?",
+    "label_category": "equipment",
+    "label_priority": "p2"
+  },
+  {
+    "id": "ho_012",
+    "title": "phone for on call",
+    "body": "I start the on call rotation on Thursday and still don't have the work phone.",
+    "label_category": "equipment",
+    "label_priority": "p1"
+  },
+  {
+    "id": "ho_013",
+    "title": "Marta starts Monday",
+    "body": "Marta joins my team on Monday and I haven't heard anything about her computer or her logins. Can you make sure it's all there?",
+    "label_category": "onboarding",
+    "label_priority": "p1"
+  },
+  {
+    "id": "ho_014",
+    "title": "someone joining in March",
+    "body": "We signed a backend developer who starts on 3 March. What do you need from me to get things going?",
+    "label_category": "onboarding",
+    "label_priority": "p2"
+  },
+  {
+    "id": "ho_015",
+    "title": "summer students",
+    "body": "We're taking two students from June to August. Do they go through the same process as everybody else?",
+    "label_category": "onboarding",
+    "label_priority": "p2"
+  },
+  {
+    "id": "ho_016",
+    "title": "idea for the welcome session",
+    "body": "The intro session last month was great, maybe add a short part on how teams are named. Just a thought.",
+    "label_category": "onboarding",
+    "label_priority": "p3"
+  },
+  {
+    "id": "ho_017",
+    "title": "it's my second day",
+    "body": "I still can't get into anything and nobody has told me who I'm supposed to be working with this week. Who can help?",
+    "label_category": "onboarding",
+    "label_priority": "p1"
+  },
+  {
+    "id": "ho_018",
+    "title": "who shows Ken around",
+    "body": "Ken begins in the Austin office on the 14th and I'm in Berlin. Can somebody local take him to lunch and show him the place?",
+    "label_category": "onboarding",
+    "label_priority": "p2"
+  },
+  {
+    "id": "ho_019",
+    "title": "documents I still have to sign",
+    "body": "I accepted the offer last week and start next month. Which forms do I have to send back before then?",
+    "label_category": "onboarding",
+    "label_priority": "p2"
+  },
+  {
+    "id": "ho_020",
+    "title": "he is standing at reception",
+    "body": "Our new analyst arrived an hour ago, no one expected him and there's no computer or account. He can't do anything.",
+    "label_category": "onboarding",
+    "label_priority": "p0"
+  },
+  {
+    "id": "ho_021",
+    "title": "plan for the first month",
+    "body": "Is there a template I can fill in for what someone should learn in their first 30 days? My new colleague arrives in two weeks.",
+    "label_category": "onboarding",
+    "label_priority": "p2"
+  },
+  {
+    "id": "ho_022",
+    "title": "t shirt size",
+    "body": "I start in April and the form didn't ask for my shirt size. It's M, no hurry at all.",
+    "label_category": "onboarding",
+    "label_priority": "p3"
+  },
+  {
+    "id": "ho_023",
+    "title": "switching from freelance to permanent",
+    "body": "I've been freelancing here for a year and become a permanent employee on the 1st. Do I need to go through the intro programme?",
+    "label_category": "onboarding",
+    "label_priority": "p2"
+  },
+  {
+    "id": "ho_024",
+    "title": "start moved forward",
+    "body": "Yuki will start this Wednesday instead of next month. Can we still have everything ready?",
+    "label_category": "onboarding",
+    "label_priority": "p1"
+  },
+  {
+    "id": "ho_025",
+    "title": "working from Portugal",
+    "body": "I'd like to work from my parents' place in Portugal for five weeks. Is that ok and is there a limit?",
+    "label_category": "policy",
+    "label_priority": "p2"
+  },
+  {
+    "id": "ho_026",
+    "title": "days left over",
+    "body": "What happens to the days I haven't taken by the end of December, do I lose them?",
+    "label_category": "policy",
+    "label_priority": "p2"
+  },
+  {
+    "id": "ho_027",
+    "title": "my father died",
+    "body": "He passed away last night. How many days can I take and who do I tell? The funeral is on Friday.",
+    "label_category": "policy",
+    "label_priority": "p1"
+  },
+  {
+    "id": "ho_028",
+    "title": "dogs",
+    "body": "Just wondering, is anyone allowed to bring a dog in? Asking out of curiosity.",
+    "label_category": "policy",
+    "label_priority": "p3"
+  },
+  {
+    "id": "ho_029",
+    "title": "second job",
+    "body": "A friend asked me to help in his bakery on Saturdays, paid. Do I need approval for that?",
+    "label_category": "policy",
+    "label_priority": "p2"
+  },
+  {
+    "id": "ho_030",
+    "title": "baby in May",
+    "body": "We're expecting in May. How long can I stay home as the father, and when do I have to announce it?",
+    "label_category": "policy",
+    "label_priority": "p2"
+  },
+  {
+    "id": "ho_031",
+    "title": "gift from a supplier",
+    "body": "A supplier sent me a bottle of wine worth maybe 80 euros. Can I keep it?",
+    "label_category": "policy",
+    "label_priority": "p2"
+  },
+  {
+    "id": "ho_032",
+    "title": "hotel limit",
+    "body": "I'm booking for Chicago, how much per night is acceptable?",
+    "label_category": "policy",
+    "label_priority": "p2"
+  },
+  {
+    "id": "ho_033",
+    "title": "jury duty",
+    "body": "I've been called for jury duty starting this Thursday. Does that come out of my holidays?",
+    "label_category": "policy",
+    "label_priority": "p1"
+  },
+  {
+    "id": "ho_034",
+    "title": "unpaid months off",
+    "body": "Some day I'd like to take three months off to travel. Is something like that possible here in general?",
+    "label_category": "policy",
+    "label_priority": "p3"
+  },
+  {
+    "id": "ho_035",
+    "title": "doctor's note",
+    "body": "From which day do I need a note from the doctor when I'm ill?",
+    "label_category": "policy",
+    "label_priority": "p2"
+  },
+  {
+    "id": "ho_036",
+    "title": "comment from a colleague",
+    "body": "A colleague made remarks about my accent in front of others. I'd like to know what the rules are and what happens if I report it.",
+    "label_category": "policy",
+    "label_priority": "p2"
+  },
+  {
+    "id": "ho_037",
+    "title": "can't get in",
+    "body": "Since the update this morning every system says my user doesn't exist. I can't do anything.",
+    "label_category": "access",
+    "label_priority": "p0"
+  },
+  {
+    "id": "ho_038",
+    "title": "shared calendar",
+    "body": "Could I be added to the marketing calendar so I can put in our launch dates?",
+    "label_category": "access",
+    "label_priority": "p2"
+  },
+  {
+    "id": "ho_039",
+    "title": "code review",
+    "body": "I moved to the payments team and can't open their code. We ship on Friday and I'm supposed to review it.",
+    "label_category": "access",
+    "label_priority": "p1"
+  },
+  {
+    "id": "ho_040",
+    "title": "new phone, old codes",
+    "body": "I changed phones and the six digit codes are on the old one. It still works for now, how do I move them over?",
+    "label_category": "access",
+    "label_priority": "p2"
+  },
+  {
+    "id": "ho_041",
+    "title": "weird email",
+    "body": "I clicked a link and typed my details in before I noticed it wasn't our page. Please lock whatever needs locking.",
+    "label_category": "access",
+    "label_priority": "p0"
+  },
+  {
+    "id": "ho_042",
+    "title": "door doesn't open",
+    "body": "My card opens the front door but not the third floor, where my team moved last week.",
+    "label_category": "access",
+    "label_priority": "p2"
+  },
+  {
+    "id": "ho_043",
+    "title": "clean up",
+    "body": "I can still see the finance folders from my old role. I don't need them anymore, you can remove them whenever.",
+    "label_category": "access",
+    "label_priority": "p3"
+  },
+  {
+    "id": "ho_044",
+    "title": "connection drops from home",
+    "body": "The secure connection drops every ten minutes when I'm at home. I'm remote all week and can hardly work.",
+    "label_category": "access",
+    "label_priority": "p1"
+  },
+  {
+    "id": "ho_045",
+    "title": "dashboard for my manager",
+    "body": "My manager would like to see the sales dashboard, view only is enough.",
+    "label_category": "access",
+    "label_priority": "p2"
+  },
+  {
+    "id": "ho_046",
+    "title": "name change",
+    "body": "I got married and my surname is different now. Can my address and user name be changed?",
+    "label_category": "access",
+    "label_priority": "p2"
+  },
+  {
+    "id": "ho_047",
+    "title": "leaver still in the group",
+    "body": "Tom left on Friday and is still in our admin group. Can that be removed soon please?",
+    "label_category": "access",
+    "label_priority": "p1"
+  },
+  {
+    "id": "ho_048",
+    "title": "survey tool",
+    "body": "Our department bought ten seats for the survey tool, how do I get one of them?",
+    "label_category": "access",
+    "label_priority": "p2"
+  },
+  {
+    "id": "ho_049",
+    "title": "no money",
+    "body": "It's the 3rd and nothing has arrived in my bank. My rent goes out tomorrow.",
+    "label_category": "payroll",
+    "label_priority": "p0"
+  },
+  {
+    "id": "ho_050",
+    "title": "new bank",
+    "body": "I'm changing banks next month. Where do I enter the new number?",
+    "label_category": "payroll",
+    "label_priority": "p2"
+  },
+  {
+    "id": "ho_051",
+    "title": "too little this month",
+    "body": "I got about 400 less than usual and nobody told me why. Can you look into it before the next run?",
+    "label_category": "payroll",
+    "label_priority": "p1"
+  },
+  {
+    "id": "ho_052",
+    "title": "train tickets",
+    "body": "I paid for the train to the client myself, 126 euros. Receipts attached, please pay it back.",
+    "label_category": "payroll",
+    "label_priority": "p2"
+  },
+  {
+    "id": "ho_053",
+    "title": "letter for my landlord",
+    "body": "My landlord wants proof of what I earn. Can you give me a document for the last three months?",
+    "label_category": "payroll",
+    "label_priority": "p2"
+  },
+  {
+    "id": "ho_054",
+    "title": "moved to another state",
+    "body": "I moved from Oregon to California last week. I think that changes what gets deducted?",
+    "label_category": "payroll",
+    "label_priority": "p2"
+  },
+  {
+    "id": "ho_055",
+    "title": "weekend work not counted",
+    "body": "The two weekends in November aren't in this month's statement, and the cut off is tomorrow, I believe.",
+    "label_category": "payroll",
+    "label_priority": "p1"
+  },
+  {
+    "id": "ho_056",
+    "title": "retirement plan",
+    "body": "I'm thinking about raising my contribution some time next year. How does the match work?",
+    "label_category": "payroll",
+    "label_priority": "p3"
+  },
+  {
+    "id": "ho_057",
+    "title": "health plan for my partner",
+    "body": "We got married in October. How do I add my partner to my health plan?",
+    "label_category": "payroll",
+    "label_priority": "p2"
+  },
+  {
+    "id": "ho_058",
+    "title": "year end form",
+    "body": "When will the yearly statement for my tax return be available?",
+    "label_category": "payroll",
+    "label_priority": "p2"
+  },
+  {
+    "id": "ho_059",
+    "title": "last pay",
+    "body": "My last day is this Friday. When do I receive the final amount and the unused days?",
+    "label_category": "payroll",
+    "label_priority": "p1"
+  },
+  {
+    "id": "ho_060",
+    "title": "referral",
+    "body": "My referral started six months ago. I think I should have received the thousand by now?",
+    "label_category": "payroll",
+    "label_priority": "p2"
+  },
+  {
+    "id": "ho_061",
+    "title": "coffee machine",
+    "body": "The coffee machine on the second floor is leaking again, there's water on the floor.",
+    "label_category": "other",
+    "label_priority": "p2"
+  },
+  {
+    "id": "ho_062",
+    "title": "bikes",
+    "body": "It'd be nice to have a covered spot for bikes some day.",
+    "label_category": "other",
+    "label_priority": "p3"
+  },
+  {
+    "id": "ho_063",
+    "title": "room for 40 people",
+    "body": "We need a space for 40 people on the 20th with some catering. Who do I ask?",
+    "label_category": "other",
+    "label_priority": "p2"
+  },
+  {
+    "id": "ho_064",
+    "title": "visitor tomorrow",
+    "body": "Three people from a client come tomorrow at nine. What do I have to do so they are let in?",
+    "label_category": "other",
+    "label_priority": "p1"
+  },
+  {
+    "id": "ho_065",
+    "title": "too cold",
+    "body": "It's 17 degrees at our desks in the corner. Can the heating be turned up?",
+    "label_category": "other",
+    "label_priority": "p2"
+  },
+  {
+    "id": "ho_066",
+    "title": "charity run",
+    "body": "A few of us want to run for charity in company shirts. Is there someone who organises that?",
+    "label_category": "other",
+    "label_priority": "p2"
+  },
+  {
+    "id": "ho_067",
+    "title": "package",
+    "body": "A parcel for me was signed for by somebody in the office, but nobody knows where it is.",
+    "label_category": "other",
+    "label_priority": "p2"
+  },
+  {
+    "id": "ho_068",
+    "title": "we want to sit together",
+    "body": "Our team grew to seven and we sit in three corners of the building. Can we get seats next to each other?",
+    "label_category": "other",
+    "label_priority": "p2"
+  },
+  {
+    "id": "ho_069",
+    "title": "lunch",
+    "body": "Are there any plans for a canteen? Only asking.",
+    "label_category": "other",
+    "label_priority": "p3"
+  },
+  {
+    "id": "ho_070",
+    "title": "smell in the kitchen",
+    "body": "There is a strong smell of gas in the ground floor kitchen, people are leaving the building.",
+    "label_category": "other",
+    "label_priority": "p0"
+  },
+  {
+    "id": "ho_071",
+    "title": "quote for the newsletter",
+    "body": "Marketing wants a quote from HR about our values for the newsletter. Who would do that?",
+    "label_category": "other",
+    "label_priority": "p2"
+  },
+  {
+    "id": "ho_072",
+    "title": "no idea where this goes",
+    "body": "I found a set of keys in the car park, they have a company tag on them.",
+    "label_category": "other",
+    "label_priority": "p2"
+  }
+]

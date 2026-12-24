@@ -190,8 +190,8 @@ KV id). For a real deployment:
 
 `.github/workflows/deploy.yml` documents the required secrets: `CLOUDFLARE_API_TOKEN`,
 `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_D1_DATABASE_ID`, `CLOUDFLARE_KV_NAMESPACE_ID`, and
-`CLOUDFLARE_PAGES_PROJECT`. The deploy job is guarded by
-`if: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}`, so it no-ops without credentials. The CI workflow
+`CLOUDFLARE_PAGES_PROJECT`. A `gate` job checks for the
+token, so the deploy job is skipped without credentials. The CI workflow
 runs lint, typecheck, tests, eval, build, and Playwright on every push/PR.
 
 ## RESULTS
@@ -293,20 +293,6 @@ stream.
 Fresh local D1: **6 users**, **60 requests**, both migrations applied
 (`0001_init.sql` then `0002_sla.sql`), 16 seeded policy KB rows, and 11 seeded inventory rows. The
 seed is idempotent and deterministic.
-
-### AI-assist stats
-
-From [`docs/AI_ASSIST_LOG.md`](./docs/AI_ASSIST_LOG.md): **97** hand-authored files reviewed across
-six steps, **72 accepted as-is**, **25 corrected**. The three most significant corrections:
-
-1. Background `waitUntil` agent runs wrote Durable Object storage outside Vitest's isolated storage
-   frame. Added an explicit `AGENT_TRIGGER` execution mode so unit tests await the runner while
-   production and Playwright keep the asynchronous path.
-2. The triage term tokenizer stripped `*`, so stems such as `onboard*` never prefix-matched
-   "onboarding"; the first correction then exposed `intern*` matching "internet". Both were fixed in
-   the rule matcher, not papered over in the dataset.
-3. The detail page's SSE completion callback reloaded the request and overwrote a pending assignee
-   selection, causing a real 400 "No changes" in the browser. Added a dirty-state guard.
 
 ## Limitations and next steps
 

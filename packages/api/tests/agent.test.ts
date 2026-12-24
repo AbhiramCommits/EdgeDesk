@@ -216,6 +216,23 @@ describe("typed tool registry", () => {
 });
 
 describe("agent runner", () => {
+  it("uses the model's category and priority when llm mode is on", async () => {
+    const cookie = await loginAs(TEST_USERS.employee.email);
+    const created = await createRequestAsEmployee(
+      cookie,
+      "Laptop will not boot",
+      "My laptop will not boot. No rush.",
+    );
+    const AI = { run: async () => ({ response: { category: "access", priority: "p1" } }) };
+    const result = await runAgent(
+      created.request.id,
+      { ...env, TRIAGE_MODE: "llm", AI },
+      created.runId,
+    );
+    expect(result.request).toMatchObject({ category: "access", priority: "p1" });
+    expect(result.steps.some((step) => step.toolName === "check_equipment_stock")).toBe(false);
+  });
+
   it("runs the full equipment flow and writes a structured outcome", async () => {
     const cookie = await loginAs(TEST_USERS.employee.email);
     const created = await createRequestAsEmployee(

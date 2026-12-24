@@ -21,7 +21,6 @@ import {
 import type { Env } from "../env";
 import { nowIso } from "../lib/time";
 import { callTool, type ToolContext, type ToolResult } from "./tools";
-import { triage } from "./triage";
 
 /* ------------------------------------------------------------------ */
 /* Output shapes (defensive validation of tool output in the runner)   */
@@ -31,6 +30,7 @@ const classifyOutSchema = z.object({
   category: z.enum(["equipment", "onboarding", "policy", "access", "payroll", "other"]),
   priority: z.enum(["p0", "p1", "p2", "p3"]),
   confidence: z.number().min(0).max(1),
+  source: z.enum(["rules", "llm"]),
   signals: z.object({
     fallback: z.boolean(),
     margin: z.number(),
@@ -99,7 +99,7 @@ export async function kickoffAgentRun(requestId: string, env: Env): Promise<stri
 }
 
 /**
- * Executes the deterministic triage agent. Idempotent per request: if a
+ * Executes the triage agent. Idempotent per request: if a
  * finished run already exists it is returned untouched.
  */
 export async function runAgent(
@@ -202,7 +202,7 @@ export async function runAgent(
       "plan",
       null,
       { requestId, category: classified.category },
-      { tools: plannedTools, rationale: "category-driven deterministic plan" },
+      { tools: plannedTools, rationale: "plan follows from the category" },
       0,
     );
 
@@ -210,12 +210,13 @@ export async function runAgent(
     const priorityRun = await execTool("estimate_priority", {
       text,
       category: classified.category,
+      ...(classified.source === "llm" ? { priority: classified.priority } : {}),
     });
     const priorityOutput = priorityRun.result.ok
       ? priorityOutSchema.safeParse(priorityRun.output)
       : null;
     const priority: RequestPriority =
-      priorityOutput?.success ? priorityOutput.data.priority : triage(text).priority;
+      priorityOutput?.success ? priorityOutput.data.priority : classified.priority;
     const dueAt = priorityOutput?.success
       ? priorityOutput.data.dueAt
       : new Date(Date.parse(startedAt) + 72 * 3_600_000).toISOString();
@@ -276,6 +277,7 @@ export async function runAgent(
         category: classified.category,
         priority,
         confidence: classified.confidence,
+        source: classified.source,
         fallback: classified.signals.fallback,
         dueAt,
         topTerms: classified.signals.topTerms,
