@@ -1,0 +1,1189 @@
+{
+  "model": null,
+  "regression": {
+    "rules": {
+      "category": {
+        "hits": 158,
+        "n": 160,
+        "share": 0.9875,
+        "ci95": [
+          0.9556,
+          0.9966
+        ]
+      },
+      "priority": {
+        "hits": 152,
+        "n": 160,
+        "share": 0.95,
+        "ci95": [
+          0.9044,
+          0.9744
+        ]
+      },
+      "p0Found": "15/16",
+      "fallbacks": 0,
+      "msP50": 0,
+      "msP95": 0.1,
+      "wrong": [
+        {
+          "id": "ev_142",
+          "title": "Desk move coordination",
+          "label": "other",
+          "got": "equipment"
+        },
+        {
+          "id": "ev_157",
+          "title": "Guest visit coordination",
+          "label": "other",
+          "got": "access"
+        }
+      ]
+    }
+  },
+  "held-out": {
+    "rules": {
+      "category": {
+        "hits": 14,
+        "n": 72,
+        "share": 0.1944,
+        "ci95": [
+          0.1195,
+          0.3003
+        ]
+      },
+      "priority": {
+        "hits": 45,
+        "n": 72,
+        "share": 0.625,
+        "ci95": [
+          0.5095,
+          0.7278
+        ]
+      },
+      "p0Found": "1/7",
+      "fallbacks": 0,
+      "msP50": 0.1,
+      "msP95": 0.1,
+      "wrong": [
+        {
+          "id": "ho_001",
+          "title": "screen flickering",
+          "label": "equipment",
+          "got": "other"
+        },
+        {
+          "id": "ho_002",
+          "title": "something to type on",
+          "label": "equipment",
+          "got": "other"
+        },
+        {
+          "id": "ho_003",
+          "title": "machine is dead",
+          "label": "equipment",
+          "got": "other"
+        },
+        {
+          "id": "ho_004",
+          "title": "arm rests",
+          "label": "equipment",
+          "got": "other"
+        },
+        {
+          "id": "ho_005",
+          "title": "adapter for the projector",
+          "label": "equipment",
+          "got": "other"
+        },
+        {
+          "id": "ho_006",
+          "title": "left my bag in a taxi",
+          "label": "equipment",
+          "got": "other"
+        },
+        {
+          "id": "ho_007",
+          "title": "back pain",
+          "label": "equipment",
+          "got": "other"
+        },
+        {
+          "id": "ho_008",
+          "title": "fan noise",
+          "label": "equipment",
+          "got": "other"
+        },
+        {
+          "id": "ho_009",
+          "title": "bigger screen maybe",
+          "label": "equipment",
+          "got": "other"
+        },
+        {
+          "id": "ho_010",
+          "title": "sound in calls",
+          "label": "equipment",
+          "got": "other"
+        },
+        {
+          "id": "ho_011",
+          "title": "return of old kit",
+          "label": "equipment",
+          "got": "other"
+        },
+        {
+          "id": "ho_012",
+          "title": "phone for on call",
+          "label": "equipment",
+          "got": "other"
+        },
+        {
+          "id": "ho_013",
+          "title": "Marta starts Monday",
+          "label": "onboarding",
+          "got": "other"
+        },
+        {
+          "id": "ho_014",
+          "title": "someone joining in March",
+          "label": "onboarding",
+          "got": "other"
+        },
+        {
+          "id": "ho_015",
+          "title": "summer students",
+          "label": "onboarding",
+          "got": "other"
+        },
+        {
+          "id": "ho_016",
+          "title": "idea for the welcome session",
+          "label": "onboarding",
+          "got": "other"
+        },
+        {
+          "id": "ho_017",
+          "title": "it's my second day",
+          "label": "onboarding",
+          "got": "other"
+        },
+        {
+          "id": "ho_018",
+          "title": "who shows Ken around",
+          "label": "onboarding",
+          "got": "other"
+        },
+        {
+          "id": "ho_019",
+          "title": "documents I still have to sign",
+          "label": "onboarding",
+          "got": "other"
+        },
+        {
+          "id": "ho_020",
+          "title": "he is standing at reception",
+          "label": "onboarding",
+          "got": "other"
+        },
+        {
+          "id": "ho_021",
+          "title": "plan for the first month",
+          "label": "onboarding",
+          "got": "other"
+        },
+        {
+          "id": "ho_022",
+          "title": "t shirt size",
+          "label": "onboarding",
+          "got": "other"
+        },
+        {
+          "id": "ho_023",
+          "title": "switching from freelance to permanent",
+          "label": "onboarding",
+          "got": "other"
+        },
+        {
+          "id": "ho_024",
+          "title": "start moved forward",
+          "label": "onboarding",
+          "got": "other"
+        },
+        {
+          "id": "ho_025",
+          "title": "working from Portugal",
+          "label": "policy",
+          "got": "other"
+        },
+        {
+          "id": "ho_026",
+          "title": "days left over",
+          "label": "policy",
+          "got": "other"
+        },
+        {
+          "id": "ho_027",
+          "title": "my father died",
+          "label": "policy",
+          "got": "other"
+        },
+        {
+          "id": "ho_028",
+          "title": "dogs",
+          "label": "policy",
+          "got": "other"
+        },
+        {
+          "id": "ho_029",
+          "title": "second job",
+          "label": "policy",
+          "got": "other"
+        },
+        {
+          "id": "ho_030",
+          "title": "baby in May",
+          "label": "policy",
+          "got": "other"
+        },
+        {
+          "id": "ho_031",
+          "title": "gift from a supplier",
+          "label": "policy",
+          "got": "other"
+        },
+        {
+          "id": "ho_032",
+          "title": "hotel limit",
+          "label": "policy",
+          "got": "other"
+        },
+        {
+          "id": "ho_033",
+          "title": "jury duty",
+          "label": "policy",
+          "got": "other"
+        },
+        {
+          "id": "ho_035",
+          "title": "doctor's note",
+          "label": "policy",
+          "got": "other"
+        },
+        {
+          "id": "ho_036",
+          "title": "comment from a colleague",
+          "label": "policy",
+          "got": "other"
+        },
+        {
+          "id": "ho_037",
+          "title": "can't get in",
+          "label": "access",
+          "got": "other"
+        },
+        {
+          "id": "ho_038",
+          "title": "shared calendar",
+          "label": "access",
+          "got": "other"
+        },
+        {
+          "id": "ho_039",
+          "title": "code review",
+          "label": "access",
+          "got": "other"
+        },
+        {
+          "id": "ho_040",
+          "title": "new phone, old codes",
+          "label": "access",
+          "got": "other"
+        },
+        {
+          "id": "ho_041",
+          "title": "weird email",
+          "label": "access",
+          "got": "other"
+        },
+        {
+          "id": "ho_042",
+          "title": "door doesn't open",
+          "label": "access",
+          "got": "other"
+        },
+        {
+          "id": "ho_043",
+          "title": "clean up",
+          "label": "access",
+          "got": "other"
+        },
+        {
+          "id": "ho_044",
+          "title": "connection drops from home",
+          "label": "access",
+          "got": "other"
+        },
+        {
+          "id": "ho_045",
+          "title": "dashboard for my manager",
+          "label": "access",
+          "got": "other"
+        },
+        {
+          "id": "ho_046",
+          "title": "name change",
+          "label": "access",
+          "got": "other"
+        },
+        {
+          "id": "ho_047",
+          "title": "leaver still in the group",
+          "label": "access",
+          "got": "other"
+        },
+        {
+          "id": "ho_048",
+          "title": "survey tool",
+          "label": "access",
+          "got": "other"
+        },
+        {
+          "id": "ho_049",
+          "title": "no money",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "ho_050",
+          "title": "new bank",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "ho_051",
+          "title": "too little this month",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "ho_052",
+          "title": "train tickets",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "ho_053",
+          "title": "letter for my landlord",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "ho_054",
+          "title": "moved to another state",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "ho_055",
+          "title": "weekend work not counted",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "ho_056",
+          "title": "retirement plan",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "ho_057",
+          "title": "health plan for my partner",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "ho_059",
+          "title": "last pay",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "ho_060",
+          "title": "referral",
+          "label": "payroll",
+          "got": "other"
+        }
+      ]
+    }
+  },
+  "CLINC150": {
+    "rules": {
+      "category": {
+        "hits": 175,
+        "n": 300,
+        "share": 0.5833,
+        "ci95": [
+          0.5268,
+          0.6377
+        ]
+      },
+      "priority": null,
+      "p0Found": null,
+      "fallbacks": 0,
+      "msP50": 0,
+      "msP95": 0,
+      "wrong": [
+        {
+          "id": "cl_032",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_033",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_034",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_038",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_041",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_043",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_044",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_045",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_046",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_047",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_049",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_051",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_054",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_056",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_057",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_060",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_076",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_077",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_109",
+          "title": "",
+          "label": "policy",
+          "got": "other"
+        },
+        {
+          "id": "cl_112",
+          "title": "",
+          "label": "policy",
+          "got": "other"
+        },
+        {
+          "id": "cl_113",
+          "title": "",
+          "label": "policy",
+          "got": "other"
+        },
+        {
+          "id": "cl_114",
+          "title": "",
+          "label": "policy",
+          "got": "other"
+        },
+        {
+          "id": "cl_115",
+          "title": "",
+          "label": "policy",
+          "got": "other"
+        },
+        {
+          "id": "cl_116",
+          "title": "",
+          "label": "policy",
+          "got": "other"
+        },
+        {
+          "id": "cl_117",
+          "title": "",
+          "label": "policy",
+          "got": "other"
+        },
+        {
+          "id": "cl_119",
+          "title": "",
+          "label": "policy",
+          "got": "other"
+        },
+        {
+          "id": "cl_121",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_122",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_123",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_124",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_125",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_126",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_127",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_128",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_129",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_130",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_131",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_132",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_133",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_134",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_135",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_136",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_137",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_138",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_139",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_140",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_141",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_142",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_143",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_144",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_145",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_146",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_147",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_148",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_149",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_150",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_151",
+          "title": "",
+          "label": "policy",
+          "got": "other"
+        },
+        {
+          "id": "cl_152",
+          "title": "",
+          "label": "policy",
+          "got": "other"
+        },
+        {
+          "id": "cl_153",
+          "title": "",
+          "label": "policy",
+          "got": "other"
+        },
+        {
+          "id": "cl_154",
+          "title": "",
+          "label": "policy",
+          "got": "other"
+        },
+        {
+          "id": "cl_155",
+          "title": "",
+          "label": "policy",
+          "got": "other"
+        },
+        {
+          "id": "cl_156",
+          "title": "",
+          "label": "policy",
+          "got": "other"
+        },
+        {
+          "id": "cl_157",
+          "title": "",
+          "label": "policy",
+          "got": "other"
+        },
+        {
+          "id": "cl_159",
+          "title": "",
+          "label": "policy",
+          "got": "other"
+        },
+        {
+          "id": "cl_160",
+          "title": "",
+          "label": "policy",
+          "got": "other"
+        },
+        {
+          "id": "cl_161",
+          "title": "",
+          "label": "policy",
+          "got": "other"
+        },
+        {
+          "id": "cl_164",
+          "title": "",
+          "label": "policy",
+          "got": "other"
+        },
+        {
+          "id": "cl_167",
+          "title": "",
+          "label": "policy",
+          "got": "other"
+        },
+        {
+          "id": "cl_168",
+          "title": "",
+          "label": "policy",
+          "got": "other"
+        },
+        {
+          "id": "cl_169",
+          "title": "",
+          "label": "policy",
+          "got": "other"
+        },
+        {
+          "id": "cl_170",
+          "title": "",
+          "label": "policy",
+          "got": "other"
+        },
+        {
+          "id": "cl_171",
+          "title": "",
+          "label": "policy",
+          "got": "other"
+        },
+        {
+          "id": "cl_172",
+          "title": "",
+          "label": "policy",
+          "got": "other"
+        },
+        {
+          "id": "cl_173",
+          "title": "",
+          "label": "policy",
+          "got": "other"
+        },
+        {
+          "id": "cl_181",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_182",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_183",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_184",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_186",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_187",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_189",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_194",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_195",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_196",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_197",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_198",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_199",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_200",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_201",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_202",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_203",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_204",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_205",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_206",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_207",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_208",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_209",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_210",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_240",
+          "title": "",
+          "label": "policy",
+          "got": "other"
+        },
+        {
+          "id": "cl_268",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_271",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_272",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_273",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_274",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_275",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_276",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_279",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_280",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_281",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_282",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_283",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_284",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_286",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_287",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_288",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_289",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_290",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_291",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_292",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_293",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_296",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_297",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_298",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_299",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        },
+        {
+          "id": "cl_300",
+          "title": "",
+          "label": "payroll",
+          "got": "other"
+        }
+      ]
+    }
+  }
+}

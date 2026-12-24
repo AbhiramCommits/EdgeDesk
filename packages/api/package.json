@@ -10,7 +10,8 @@
     "test": "mkdir -p ../web/dist && vitest run",
     "seed": "tsx scripts/seed.ts",
     "eval": "tsx eval/run-eval.ts",
-    "bench": "mkdir -p ../web/dist && tsx bench/bench.ts"
+    "bench": "mkdir -p ../web/dist && tsx bench/bench.ts",
+    "compare": "tsx eval/compare.ts"
   },
   "dependencies": {
     "hono": "^4.6.14",
