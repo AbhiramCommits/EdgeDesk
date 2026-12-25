@@ -1,0 +1,41 @@
+{
+  "measuredAt": "2026-12-25T04:47:41.442Z",
+  "results": [
+    {
+      "name": "GET / (app)",
+      "n": 200,
+      "p50": 28.5,
+      "p95": 48.5,
+      "dataCentres": [
+        "SJC"
+      ]
+    },
+    {
+      "name": "GET /api/health",
+      "n": 200,
+      "p50": 23,
+      "p95": 28.7,
+      "dataCentres": [
+        "SJC"
+      ]
+    },
+    {
+      "name": "GET /api/requests",
+      "n": 200,
+      "p50": 59.3,
+      "p95": 76.4,
+      "dataCentres": [
+        "SJC"
+      ]
+    },
+    {
+      "name": "POST /api/requests",
+      "n": 20,
+      "p50": 158.9,
+      "p95": 205,
+      "dataCentres": [
+        "SJC"
+      ]
+    }
+  ]
+}

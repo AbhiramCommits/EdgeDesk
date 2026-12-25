@@ -69,4 +69,8 @@ jobs:
         run: pnpm exec wrangler d1 migrations apply edgedesk --remote --config wrangler.remote.toml
       - name: Deploy
         working-directory: packages/api
-        run: pnpm exec wrangler deploy --config wrangler.remote.toml
+        run: |
+          pnpm exec wrangler deploy --config wrangler.remote.toml | tee deploy.log
+          echo "BASE_URL=$(grep -oE 'https://[^ ]+\.workers\.dev' deploy.log | head -1)" >> "$GITHUB_ENV"
+      - name: Check that the model answers, not the fallback
+        run: pnpm --filter api check-deploy

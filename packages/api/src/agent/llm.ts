@@ -14,7 +14,7 @@ export interface TextModel {
 }
 
 const PRIORITIES = ["p0", "p1", "p2", "p3"] as const;
-const DEFAULT_MODEL = "@cf/meta/llama-3.1-8b-instruct";
+const DEFAULT_MODEL = "@cf/meta/llama-3.1-8b-instruct-fast";
 const TIMEOUT_MS = 10_000;
 
 const answerSchema = z.object({
@@ -64,7 +64,12 @@ export interface TriageDecision {
 }
 
 function parseAnswer(raw: unknown): z.infer<typeof answerSchema> {
-  const response = (raw as { response?: unknown } | null)?.response;
+  const reply = raw as {
+    response?: unknown;
+    choices?: Array<{ message?: { content?: unknown } }>;
+  } | null;
+  // Some Workers AI models answer in OpenAI's format only.
+  const response = reply?.response ?? reply?.choices?.[0]?.message?.content;
   // JSON mode returns an object. Without it the same model returns a string.
   return answerSchema.parse(typeof response === "string" ? JSON.parse(response) : response);
 }

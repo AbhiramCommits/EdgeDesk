@@ -4,12 +4,12 @@ A help desk for People-Ops requests: a new laptop, a payroll question, access to
 category, given a priority, an owner and a draft answer, and you can watch those steps live. One Cloudflare Worker serves
 the React app and the API.
 
-Measured locally with Node 22 or newer in Cloudflare's own runtime (workerd). It has not been deployed yet.
+Tested live on Cloudflare and locally in its runtime (workerd), with Node 22 or newer. The live copy was deleted after the tests.
 
 ## Triage results
 
-Two ways to sort a request: keyword rules, and Llama 3.1 8B with a JSON answer that is checked. If the answer is invalid or
-late, the rules decide. Three test sets ([how they were made](packages/api/eval/DATASET.md)):
+Two ways to sort a request: keyword rules, and Llama 3.1 8B on Cloudflare's Workers AI with a JSON answer that is
+checked. If the answer is invalid or late, the rules decide. Three test sets ([how they were made](packages/api/eval/DATASET.md)):
 
 - **Regression** (160): written together with the rules. It shows whether a change broke them, not how good they are.
 - **Held-out** (72): written and labelled later by a language model that had seen the rules. Most requests avoid the
@@ -18,19 +18,18 @@ late, the rules decide. Three test sets ([how they were made](packages/api/eval/
 
 | Correct | Rules | Llama 3.1 8B |
 |---|---:|---:|
-| Category, regression set | **98.8%** (158 of 160) | 90.0% (144) |
-| Category, held-out | 19.4% (14 of 72) | **83.3%** (60) |
-| Category, CLINC150 | 58.3% (175 of 300) | **86.7%** (260) |
-| Priority, regression set | **95.0%** (152 of 160) | 63.7% (102) |
-| Priority, held-out | 62.5% (45 of 72) | 65.3% (47) |
-| Most urgent requests found, both sets | 16 of 23 | 14 of 23 |
+| Category, regression set | **98.8%** (158 of 160) | 89.4% (143) |
+| Category, held-out | 19.4% (14 of 72) | **77.8%** (56) |
+| Category, CLINC150 | 58.3% (175 of 300) | **82.3%** (247) |
+| Priority, regression set | **95.0%** (152 of 160) | 61.9% (99) |
+| Priority, held-out | 62.5% (45 of 72) | 63.9% (46) |
+| Most urgent requests found, both sets | 16 of 23 | 12 of 23 |
 
-The model is far better at requests it hasn't seen, so a deploy uses it, for about $0.09 per 1,000 requests at Workers AI
-prices. The rules stay as the fallback and for running locally. Neither is good enough at spotting urgent requests to
-work without a person looking.
+The model is far better at requests it hasn't seen, so a deploy uses it. The rules stay as the fallback and for running
+locally. Neither is good enough at spotting urgent requests to work without a person looking.
 
-The model ran on a rented GPU with vLLM, not on Workers AI, where answers may differ. There were no invalid answers in 532
-requests ([report](reports/triage.md)).
+Workers AI gave no invalid answers in 532 requests ([report](reports/triage-workers-ai.md)). The original weights on a rented
+GPU with vLLM scored a little higher, for example 83.3% on held-out categories ([report](reports/triage.md)).
 
 ## How it works
 
@@ -50,19 +49,26 @@ browser -> Worker -> D1               requests, agent steps, audit log
 D1 holds what must last. KV holds sessions because they are small and expire. A Durable Object holds one running triage
 because its steps have to stay in order while several people watch.
 
-## Speed, on one computer
+## Speed on Cloudflare
 
-500 requests per endpoint, 10 at a time, with local storage ([report](reports/bench.md)). This is not Cloudflare's
-network, so expect other numbers there.
+One request at a time from one laptop, all answered by the nearest data centre ([report](reports/bench-remote-cloudflare.json)):
 
 | | p50 | p95 |
 |---|---:|---:|
-| Create a request | 109 ms | 214 ms |
-| List requests | 20 ms | 31 ms |
-| One request | 16 ms | 24 ms |
-| Background triage with rules | 85 ms | 106 ms |
+| The page | 28 ms | 48 ms |
+| Health check | 23 ms | 29 ms |
+| List requests | 59 ms | 76 ms |
+| Create a request (20 tries) | 159 ms | 205 ms |
 
-`pnpm bench:remote` measures a deployed Worker over the network.
+A model answer took 0.2 s (median) and 0.3 s at the 95th percentile. Other regions will be slower, because the database lives in
+one place. Local numbers under load are in [reports/bench.md](reports/bench.md).
+
+## What the live test found
+
+- **The model had been switched off.** Cloudflare retired the one I had configured. Every request fell back to the rules, and
+  all six browser tests still passed. A deploy now files a request and fails unless the model answers it.
+- **With the model on, 5 of the 6 browser tests pass.** It did not rate "my laptop will not boot and I have a customer demo in one
+  hour" as critical. The rules do.
 
 ## Run it
 
@@ -78,12 +84,13 @@ is a 90-second tour.
 
 ```bash
 pnpm lint && pnpm typecheck
-pnpm test                      # 68 tests in workerd with real D1, KV and Durable Objects
+pnpm test                      # 69 tests in workerd with real D1, KV and Durable Objects
 pnpm test:e2e                  # 6 browser tests
 pnpm compare                   # the triage table above
 ```
 
-To compare a model, point `TRIAGE_MODEL_URL` at any OpenAI-compatible server and set `TRIAGE_MODEL`.
+To compare a model, point `TRIAGE_MODEL_URL` at any OpenAI-compatible server and set `TRIAGE_MODEL`. For Workers AI, see the
+top of [compare.ts](packages/api/eval/compare.ts).
 
 ## Deploy
 
@@ -94,7 +101,8 @@ secrets the deploy is skipped.
 ## Limitations
 
 - Signing in only takes an email address. Put real sign-in in front before you deploy it anywhere public.
-- The deploy has only been checked with a dry run.
+- I deployed from the command line. The GitHub workflow has only been checked with a dry run.
+- The live test was short, from one place and one user at a time.
 - No person has checked the held-out labels, and a language model may agree more easily with labels written by another
   one. CLINC150 has labels from people, but covers only two of the six categories.
 - Policy search matches words, not meaning.
@@ -104,4 +112,5 @@ secrets the deploy is skipped.
 - A test set written next to the rules says almost nothing. The rules scored 98.8% on their own set and 19.4% on requests in
   everyday words. Judged by that set alone, I would have picked the worse system.
 - A model needs a way to fail. Its answer is checked against a schema, and the rules take over when it is invalid.
-- Local speed is not edge speed. The numbers above come from one computer, so I don't call them edge latency.
+- A fallback can hide a failure. Mine worked so well that nothing showed the model was gone, so now a missing model fails the
+  deploy.
