@@ -36,6 +36,6 @@ new_sqlite_classes = ["AgentRunDO"]
 # the AI binding (scripts/remote-config.py). Without an answer from the model the rules decide.
 [vars]
 TRIAGE_MODE = "rules"
-AI_MODEL = "@cf/meta/llama-3.1-8b-instruct"
+AI_MODEL = "@cf/meta/llama-3.1-8b-instruct-fast"
 AGENT_TRIGGER = "waitUntil"
 APP_VERSION = "0.1.0"

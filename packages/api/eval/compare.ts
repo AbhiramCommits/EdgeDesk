@@ -6,8 +6,9 @@
  *   TRIAGE_MODEL=meta-llama/Llama-3.1-8B-Instruct \
  *   pnpm --filter api compare                       rules and model
  *
- * The URL is any OpenAI-compatible server. Workers AI has one too; set TRIAGE_MODEL_KEY
- * to a Cloudflare token for it. The code under test is the same `decide()` the Worker uses.
+ * The URL is any OpenAI-compatible server. For Workers AI, start `pnpm --filter api ai-proxy` and set
+ * TRIAGE_PROXY_URL=http://127.0.0.1:8790 instead. REPORT names the files in reports/.
+ * The code under test is the same `decide()` the Worker uses.
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -30,13 +31,24 @@ interface Answer extends TriageDecision {
 
 const here = dirname(fileURLToPath(import.meta.url));
 const reports = resolve(here, "../../../reports");
-const url = process.env["TRIAGE_MODEL_URL"];
+const proxy = process.env["TRIAGE_PROXY_URL"];
+const url = proxy ?? process.env["TRIAGE_MODEL_URL"];
+const name = process.env["REPORT"] ?? "triage";
 const model = process.env["TRIAGE_MODEL"] ?? "";
 const usage = { requests: 0, promptTokens: 0, completionTokens: 0 };
 
 /** Speaks to an OpenAI-compatible server but looks like the Workers AI binding. */
 const remote: TextModel = {
   async run(name, input) {
+    if (proxy) {
+      const reply = await fetch(proxy, { method: "POST", body: JSON.stringify({ model: name, input }) });
+      if (!reply.ok) throw new Error(await reply.text());
+      const body = (await reply.json()) as { usage?: Record<string, number> };
+      usage.requests += 1;
+      usage.promptTokens += body.usage?.["prompt_tokens"] ?? 0;
+      usage.completionTokens += body.usage?.["completion_tokens"] ?? 0;
+      return body;
+    }
     const format = input["response_format"] as { json_schema: unknown };
     const reply = await fetch(`${url}/chat/completions`, {
       method: "POST",
@@ -67,12 +79,18 @@ const remote: TextModel = {
 
 async function answer(rows: Row[], mode: "rules" | "llm"): Promise<Answer[]> {
   const out: Answer[] = [];
-  for (const row of rows) {
-    const started = performance.now();
-    const env = mode === "llm" ? { TRIAGE_MODE: mode, AI: remote, AI_MODEL: model } : {};
-    const decision = await decide(`${row.title}\n${row.body}`.trim(), env);
-    out.push({ id: row.id, ...decision, ms: performance.now() - started });
-  }
+  const env = mode === "llm" ? { TRIAGE_MODE: mode, AI: remote, AI_MODEL: model } : {};
+  let next = 0;
+  const work = async () => {
+    for (let i = next++; i < rows.length; i = next++) {
+      const row = rows[i] as Row;
+      const started = performance.now();
+      const decision = await decide(`${row.title}\n${row.body}`.trim(), env);
+      out[i] = { id: row.id, ...decision, ms: performance.now() - started };
+    }
+  };
+  // Four at a time, only over the network: a local server is timed one request at a time.
+  await Promise.all(Array.from({ length: proxy ? 4 : 1 }, work));
   return out;
 }
 
@@ -115,6 +133,7 @@ function score(rows: Row[], answers: Answer[]) {
     priority: labelled ? share(priority.length, rows.length) : null,
     p0Found: labelled ? `${p0.filter((p) => p === "p0").length}/${p0.length}` : null,
     fallbacks: answers.filter((a) => a.fallbackReason).length,
+    fallbackReasons: [...new Set(answers.flatMap((a) => a.fallbackReason ?? []))],
     msP50: at(0.5),
     msP95: at(0.95),
     right,
@@ -134,7 +153,7 @@ const show = (s: ReturnType<typeof share> | null) =>
     ? "not labelled"
     : `${s.hits}/${s.n} = ${(100 * s.share).toFixed(1)}% [${s.ci95.map((v) => (100 * v).toFixed(0)).join(", ")}]`;
 
-for (const [name, file] of [
+for (const [set, file] of [
   ["regression", "dataset.json"],
   ["held-out", "heldout.json"],
   ["CLINC150", "clinc150.json"],
@@ -145,13 +164,13 @@ for (const [name, file] of [
   for (const [label, s] of [["rules", rules], ["model", llm]] as const) {
     if (!s) continue;
     lines.push(
-      `| ${name} | ${label} | ${show(s.category)} | ${show(s.priority)} | ${s.p0Found ?? "not labelled"} | ${s.fallbacks} |`,
+      `| ${set} | ${label} | ${show(s.category)} | ${show(s.priority)} | ${s.p0Found ?? "not labelled"} | ${s.fallbacks} |`,
     );
   }
   const onlyRules = rules.right.filter((r, i) => r && llm?.right[i] === false).length;
   const onlyModel = rules.right.filter((r, i) => !r && llm?.right[i] === true).length;
   const strip = ({ right: _, ...rest }: ReturnType<typeof score>) => rest;
-  report[name] = {
+  report[set] = {
     rules: strip(rules),
     ...(llm
       ? { model: strip(llm), onlyRules, onlyModel, mcnemarP: mcnemar(onlyRules, onlyModel) }
@@ -161,6 +180,6 @@ for (const [name, file] of [
 if (url) report["usage"] = usage;
 
 mkdirSync(reports, { recursive: true });
-writeFileSync(resolve(reports, "triage.json"), `${JSON.stringify(report, null, 2)}\n`);
-writeFileSync(resolve(reports, "triage.md"), `${lines.join("\n")}\n`);
+writeFileSync(resolve(reports, `${name}.json`), `${JSON.stringify(report, null, 2)}\n`);
+writeFileSync(resolve(reports, `${name}.md`), `${lines.join("\n")}\n`);
 console.log(lines.join("\n"));

@@ -12,7 +12,9 @@
     "eval": "tsx eval/run-eval.ts",
     "bench": "mkdir -p ../web/dist && tsx bench/bench.ts",
     "compare": "tsx eval/compare.ts",
-    "bench:remote": "tsx bench/remote.ts"
+    "ai-proxy": "wrangler dev --config wrangler.eval.toml --port 8790",
+    "bench:remote": "tsx bench/remote.ts",
+    "check-deploy": "tsx scripts/check-deploy.ts"
   },
   "dependencies": {
     "hono": "^4.6.14",

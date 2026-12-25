@@ -7,6 +7,13 @@ const ask = (AI?: TextModel, timeoutMs?: number) =>
   decide(TEXT, { TRIAGE_MODE: "llm", ...(AI ? { AI } : {}) }, timeoutMs);
 
 describe("model triage", () => {
+  it("reads an answer in OpenAI's format", async () => {
+    const content = JSON.stringify({ category: "payroll", priority: "p1" });
+    const AI: TextModel = { run: async () => ({ choices: [{ message: { content } }] }) };
+    const decision = await decide("Something about money", { TRIAGE_MODE: "llm", AI });
+    expect(decision).toMatchObject({ source: "llm", category: "payroll", priority: "p1" });
+  });
+
   it("does not call the model in rules mode", async () => {
     const AI: TextModel = {
       run: () => {
